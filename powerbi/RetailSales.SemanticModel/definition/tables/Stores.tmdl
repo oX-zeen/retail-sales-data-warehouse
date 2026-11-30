@@ -1,0 +1,22 @@
+table Stores
+	column StoreID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column Store
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_name
+
+	column City
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+
+	partition Stores = m
+		mode: import
+		source =
+				Table.TransformColumnTypes(LoadWarehouseCsv("dim_store.csv"),
+				    {{"store_id", type text}, {"store_name", type text}, {"city", type text}})

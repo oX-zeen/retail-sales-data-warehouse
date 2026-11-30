@@ -1,0 +1,11 @@
+relationship 01720271-a9a2-49ab-9b7c-3e5a5b4aac2c
+	fromColumn: Sales.DateKey
+	toColumn: Calendar.DateKey
+
+relationship 31bb4e30-b556-450e-8b52-d33ea9746bcb
+	fromColumn: Sales.ProductID
+	toColumn: Products.ProductID
+
+relationship 644acce6-eef1-4664-8ea2-53e1e7d3487d
+	fromColumn: Sales.StoreID
+	toColumn: Stores.StoreID

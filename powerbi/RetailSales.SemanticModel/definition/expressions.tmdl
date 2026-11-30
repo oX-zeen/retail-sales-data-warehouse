@@ -1,0 +1,13 @@
+expression WarehouseFolder = "GitHub sample" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+expression LoadWarehouseCsv =
+		(fileName as text) as table =>
+		let
+		    Source = if WarehouseFolder = "GitHub sample" then
+		        Web.Contents("https://raw.githubusercontent.com/oX-zeen/retail-sales-data-warehouse/main/powerbi/sample-data/" & fileName)
+		    else
+		        File.Contents(Text.TrimEnd(WarehouseFolder, {"\", "/"}) & "/" & fileName),
+		    Rows = Csv.Document(Source, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true])
+		in
+		    Headers

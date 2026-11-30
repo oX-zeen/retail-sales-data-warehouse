@@ -1,0 +1,79 @@
+table Sales
+	measure 'Net Sales (EGP)' = DIVIDE(SUM(Sales[NetSalesCents]), 100)
+		formatString: #,0.00
+
+	measure Orders = DISTINCTCOUNT(Sales[OrderID])
+		formatString: #,0
+
+	measure 'Units Sold' = SUM(Sales[Quantity])
+		formatString: #,0
+
+	measure 'Avg Order Value (EGP)' = DIVIDE([Net Sales (EGP)], [Orders])
+		formatString: #,0.00
+
+	column LineID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column OrderID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column DateKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column ProductID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column StoreID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column Quantity
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column UnitPriceCents
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: unit_price_cents
+
+	column DiscountCents
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: discount_cents
+
+	column NetSalesCents
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: net_sales_cents
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = LoadWarehouseCsv("fact_sales.csv"),
+				    Typed = Table.TransformColumnTypes(Source,
+				        {{"line_id", type text}, {"order_id", type text}, {"date_key", Int64.Type},
+				         {"product_id", type text}, {"store_id", type text}, {"quantity", Int64.Type},
+				         {"unit_price_cents", Int64.Type}, {"discount_cents", Int64.Type},
+				         {"net_sales_cents", Int64.Type}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,17 @@
+product_id,product_name,category
+P01,Ground Coffee,Groceries
+P02,Basmati Rice,Groceries
+P03,Olive Oil,Groceries
+P04,Pasta Pack,Groceries
+P05,Spray Cleaner,Home Care
+P06,Dish Soap,Home Care
+P07,Laundry Powder,Home Care
+P08,Paper Towels,Home Care
+P09,Shampoo,Personal Care
+P10,Hand Wash,Personal Care
+P11,Toothpaste,Personal Care
+P12,Body Lotion,Personal Care
+P13,Orange Juice,Beverages
+P14,Black Tea,Beverages
+P15,Sparkling Water,Beverages
+P16,Apple Juice,Beverages
